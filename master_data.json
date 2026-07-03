@@ -1,0 +1,96 @@
+{
+  "poly_tube": [
+    {
+      "volume": "1kg",
+      "width": 200,
+      "length": 280
+    },
+    {
+      "volume": "1.4kg",
+      "width": 200,
+      "length": 320
+    },
+    {
+      "volume": "1.5kg",
+      "width": 200,
+      "length": 320
+    },
+    {
+      "volume": "2kg",
+      "width": 220,
+      "length": 350
+    },
+    {
+      "volume": "3kg",
+      "width": 250,
+      "length": 400
+    },
+    {
+      "volume": "4kg",
+      "width": 260,
+      "length": 450
+    },
+    {
+      "volume": "5kg",
+      "width": 280,
+      "length": 470
+    },
+    {
+      "volume": "8kg",
+      "width": 320,
+      "length": 530
+    },
+    {
+      "volume": "10kg",
+      "width": 340,
+      "length": 570
+    }
+  ],
+  "side_seal": [
+    {
+      "volume": "1kg",
+      "width": 220,
+      "length": 280
+    },
+    {
+      "volume": "1.4kg",
+      "width": 220,
+      "length": 320
+    },
+    {
+      "volume": "1.5kg",
+      "width": 220,
+      "length": 320
+    },
+    {
+      "volume": "2kg",
+      "width": 240,
+      "length": 350
+    },
+    {
+      "volume": "3kg",
+      "width": 270,
+      "length": 400
+    },
+    {
+      "volume": "4kg",
+      "width": 280,
+      "length": 450
+    },
+    {
+      "volume": "5kg",
+      "width": 300,
+      "length": 470
+    },
+    {
+      "volume": "8kg",
+      "width": 340,
+      "length": 530
+    },
+    {
+      "volume": "10kg",
+      "width": 360,
+      "length": 570
+    }
+  ]
+}

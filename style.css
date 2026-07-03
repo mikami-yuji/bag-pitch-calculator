@@ -1,0 +1,565 @@
+/* PAC-PITCH |袋ピッチ・出来高計算機 スタイルシート */
+
+:root {
+    --bg-color: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --primary: #1e3a8a;
+    --primary-hover: #1e40af;
+    --primary-light: #eff6ff;
+    --accent-success: #16a34a;
+    --accent-success-bg: #f0fdf4;
+    --accent-warning: #d97706;
+    --accent-warning-bg: #fffbeb;
+    --border-color: #cbd5e1;
+    --border-focus: #3b82f6;
+    --border-radius: 8px;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 基本リセット & グローバルスタイル */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ヘッダー */
+.app-header {
+    background-color: var(--primary);
+    color: #ffffff;
+    padding: 1.25rem 2rem;
+    box-shadow: var(--shadow-md);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.logo-accent {
+    color: #3b82f6;
+}
+
+.app-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-right: auto;
+    padding-left: 1rem;
+    border-left: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.header-badge {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* コンテナ */
+.app-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 4.8fr 5.2fr;
+    gap: 2rem;
+    flex: 1;
+}
+
+/* パネル（カード）共通 */
+.panel {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    padding: 2rem;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.panel-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary);
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--primary-light);
+    margin-bottom: 0.5rem;
+}
+
+/* 入力・コントロール要素 */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* 袋のタイプ切り替え (トグル) */
+.tab-toggle {
+    display: flex;
+    background-color: #e2e8f0;
+    padding: 0.25rem;
+    border-radius: 6px;
+    width: 100%;
+}
+
+.toggle-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: var(--transition-fast);
+}
+
+.toggle-btn:hover {
+    color: var(--text-main);
+}
+
+.toggle-btn.active {
+    background-color: #ffffff;
+    color: var(--primary);
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+}
+
+/* 量目グリッド */
+.volume-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 0.5rem;
+}
+
+.vol-btn {
+    border: 1px solid var(--border-color);
+    background-color: #ffffff;
+    padding: 0.45rem 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: var(--transition-fast);
+}
+
+.vol-btn:hover {
+    border-color: var(--primary);
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.vol-btn.active {
+    border-color: var(--primary);
+    background-color: var(--primary);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* ラベルと数値バッジ */
+.label-with-value {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.badge-value {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    font-size: 0.825rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+}
+
+/* スライダー & 数値入力 */
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.slider-container input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: #cbd5e1;
+    outline: none;
+    cursor: pointer;
+    transition: background 0.15s ease-in-out;
+}
+
+.slider-container input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.slider-container input[type="range"]::-webkit-slider-thumb:hover {
+    background: var(--primary-hover);
+    transform: scale(1.15);
+}
+
+.slider-container input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.slider-container input[type="range"]::-moz-range-thumb:hover {
+    background: var(--primary-hover);
+    transform: scale(1.15);
+}
+
+
+
+/* スナップ時のバッジアニメーション */
+.badge-value.snap-highlight {
+    animation: snapPulse 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes snapPulse {
+    0% {
+        transform: scale(1);
+        background-color: var(--primary-light);
+    }
+    50% {
+        transform: scale(1.2);
+        background-color: var(--primary);
+        color: #ffffff;
+    }
+    100% {
+        transform: scale(1);
+        background-color: var(--primary-light);
+    }
+}
+
+.num-input {
+    width: 80px;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: right;
+    outline: none;
+}
+
+.num-input:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+/* 右パネル：計算・シミュレーション */
+.calc-mode-tabs {
+    display: flex;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.75rem 1rem;
+    font-size: 0.925rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: var(--transition-fast);
+}
+
+.tab-btn:hover {
+    color: var(--text-main);
+}
+
+.tab-btn.active {
+    color: var(--primary);
+    font-weight: 700;
+    border-bottom-color: var(--primary);
+}
+
+.calculator-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.calc-input-group {
+    padding: 0.25rem 0;
+}
+
+/* 単位付き入力 */
+.unit-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-top: 0.25rem;
+}
+
+.unit-input-wrapper input {
+    width: 100%;
+    padding: 0.75rem 3rem 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    outline: none;
+}
+
+.unit-input-wrapper input:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.input-unit {
+    position: absolute;
+    right: 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* クイックリンクボタン */
+.quick-links {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.link-btn {
+    border: 1px solid var(--border-color);
+    background-color: #ffffff;
+    color: var(--text-muted);
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.link-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.link-btn.active {
+    background-color: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* 計算結果表示領域 */
+.result-display {
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    background-color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.result-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+.result-value-container {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.25rem;
+    margin: 0.5rem 0;
+}
+
+.result-value {
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.result-unit {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+/* 内訳行 */
+.result-details {
+    width: 100%;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.825rem;
+    font-weight: 500;
+}
+
+.detail-label {
+    color: var(--text-muted);
+}
+
+.detail-value {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.text-alert {
+    color: #e11d48; /* 暗めの赤（警告） */
+}
+
+/* アラート・情報カード */
+.info-card {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 6px;
+    font-size: 0.825rem;
+    line-height: 1.45;
+}
+
+.info-card-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.info-card-text {
+    color: var(--text-main);
+}
+
+.warning-card {
+    background-color: var(--accent-warning-bg);
+    border: 1px solid rgba(217, 119, 6, 0.2);
+    border-left: 4px solid var(--accent-warning);
+}
+
+.warning-card .info-card-text strong {
+    color: var(--accent-warning);
+}
+
+.note-card {
+    background-color: var(--primary-light);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-left: 4px solid var(--primary);
+}
+
+/* ユーティリティ */
+.hidden {
+    display: none !important;
+}
+
+/* フッター */
+.app-footer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: auto;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    background-color: #ffffff;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 900px) {
+    .app-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin: 1rem auto;
+        padding: 0 1rem;
+    }
+    
+    .panel {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .app-title {
+        border-left: none;
+        padding-left: 0;
+        margin-top: 0.25rem;
+    }
+    
+    .volume-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .result-value {
+        font-size: 2.25rem;
+    }
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAC-PITCH | 袋ピッチ・出来高計算機</title>
+    <meta name="description" content="ポリチューブおよびサイドシールの袋サイズマスターから、袋のピッチ・原反の長さ・仕上がり枚数を瞬時に相互計算するビジネス向けスマートツール。">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter and Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-accent">PAC</span>-PITCH
+            </div>
+            <h1 class="app-title">袋ピッチ・出来高計算機</h1>
+            <div class="header-badge">生産管理・営業支援ツール</div>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- 左パネル：仕様設定 -->
+        <section class="panel settings-panel">
+            <h2 class="panel-title">仕様設定</h2>
+
+            <!-- 袋のタイプ選択 -->
+            <div class="input-group">
+                <label class="input-label">袋のタイプ</label>
+                <div class="tab-toggle" id="bag-type-toggle">
+                    <button class="toggle-btn active" data-type="poly_tube" id="btn-poly-tube">ポリチューブ</button>
+                    <button class="toggle-btn" data-type="side_seal" id="btn-side-seal">サイドシール</button>
+                </div>
+            </div>
+
+            <!-- 量目（サイズ）選択 -->
+            <div class="input-group">
+                <label class="input-label">量目（標準サイズ）</label>
+                <div class="volume-grid" id="volume-grid">
+                    <!-- JSでボタンが生成されます -->
+                </div>
+            </div>
+
+            <!-- 寸法設定 -->
+            <div class="input-group">
+                <div class="label-with-value">
+                    <label class="input-label" for="input-width">幅 (mm)</label>
+                    <span class="badge-value" id="badge-width">200 mm</span>
+                </div>
+                <div class="slider-container">
+                    <input type="range" id="slider-width" min="100" max="1000" step="5" value="200">
+                    <input type="number" id="input-width" min="100" max="1000" step="1" value="200" class="num-input">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <div class="label-with-value">
+                    <label class="input-label" for="input-length">長さ / ピッチ (mm)</label>
+                    <span class="badge-value" id="badge-length">280 mm</span>
+                </div>
+                <div class="slider-container">
+                    <input type="range" id="slider-length" min="100" max="2000" step="5" value="280">
+                    <input type="number" id="input-length" min="100" max="2000" step="1" value="280" class="num-input">
+                </div>
+            </div>
+
+            <!-- ロス率 -->
+            <div class="input-group">
+                <div class="label-with-value">
+                    <label class="input-label" for="input-loss-rate">製造ロス率 (%)</label>
+                    <span class="badge-value" id="badge-loss-rate">5.0 %</span>
+                </div>
+                <div class="slider-container">
+                    <input type="range" id="slider-loss-rate" min="0" max="30" step="0.5" value="5.0">
+                    <input type="number" id="input-loss-rate" min="0" max="30" step="0.1" value="5.0" class="num-input">
+                </div>
+            </div>
+        </section>
+
+        <!-- 右パネル：計算・シミュレーション -->
+        <section class="panel calculator-panel">
+            <h2 class="panel-title">計算・シミュレーション</h2>
+
+            <!-- 計算モード切り替え -->
+            <div class="calc-mode-tabs">
+                <button class="tab-btn active" data-mode="length_to_bags" id="tab-len-to-bags">原反長 ➔ 出来高枚数</button>
+                <button class="tab-btn" data-mode="bags_to_length" id="tab-bags-to-len">目標枚数 ➔ 必要原反長</button>
+                <button class="tab-btn" data-mode="rice_to_bags" id="tab-rice-to-bags">米総量 ➔ 必要袋数</button>
+            </div>
+
+            <div class="calculator-body">
+                <!-- モードA：原反長入力 -->
+                <div class="input-group calc-input-group" id="group-roll-length">
+                    <label class="input-label" for="input-roll-length">原反（ロール）の長さ (m)</label>
+                    <div class="unit-input-wrapper">
+                        <input type="number" id="input-roll-length" min="100" max="50000" step="100" value="4000">
+                        <span class="input-unit">m</span>
+                    </div>
+                    <div class="quick-links">
+                        <button class="link-btn" data-val="1000">1,000m</button>
+                        <button class="link-btn" data-val="2000">2,000m</button>
+                        <button class="link-btn active" data-val="4000">4,000m</button>
+                        <button class="link-btn" data-val="10000">10,000m</button>
+                    </div>
+                </div>
+
+                <!-- モードB：目標枚数入力 -->
+                <div class="input-group calc-input-group hidden" id="group-target-bags">
+                    <label class="input-label" for="input-target-bags">目標仕上がり枚数 (枚)</label>
+                    <div class="unit-input-wrapper">
+                        <input type="number" id="input-target-bags" min="100" max="1000000" step="500" value="10000">
+                        <span class="input-unit">枚</span>
+                    </div>
+                    <div class="quick-links">
+                        <button class="link-btn" data-val="5000">5,000枚</button>
+                        <button class="link-btn active" data-val="10000">10,000枚</button>
+                        <button class="link-btn" data-val="20000">20,000枚</button>
+                        <button class="link-btn" data-val="50000">50000枚</button>
+                    </div>
+                </div>
+
+                <!-- モードC：お米の総量入力 -->
+                <div class="input-group calc-input-group hidden" id="group-rice-to-bags">
+                    <div class="label-with-value">
+                        <label class="input-label" for="input-rice-amount">お米の総量</label>
+                        <div class="tab-toggle" id="rice-unit-toggle" style="width: auto;">
+                            <button class="toggle-btn active" data-unit="t" id="btn-rice-t">t</button>
+                            <button class="toggle-btn" data-unit="kg" id="btn-rice-kg">kg</button>
+                            <button class="toggle-btn" data-unit="俵" id="btn-rice-hyou">俵</button>
+                        </div>
+                    </div>
+                    <div class="unit-input-wrapper">
+                        <input type="number" id="input-rice-amount" min="0" step="any" value="10">
+                        <span class="input-unit" id="rice-amount-unit-label">t</span>
+                    </div>
+                    <div class="quick-links" id="rice-quick-links">
+                        <!-- JSでクイック選択ボタンが生成されます -->
+                    </div>
+
+                    <!-- お米の歩留まり -->
+                    <div class="label-with-value" style="margin-top: 1rem;">
+                        <label class="input-label" for="input-rice-yield">お米の歩留まり (%)</label>
+                        <span class="badge-value" id="badge-rice-yield">100.0 %</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="slider-rice-yield" min="50" max="100" step="0.5" value="100.0">
+                        <input type="number" id="input-rice-yield" min="50" max="100" step="0.1" value="100.0" class="num-input">
+                    </div>
+
+                    <div class="label-with-value" style="margin-top: 1rem;">
+                        <label class="input-label" for="input-bag-capacity">1袋あたりの容量 (kg)</label>
+                    </div>
+                    <div class="unit-input-wrapper">
+                        <input type="number" id="input-bag-capacity" min="0.1" step="0.1" value="5">
+                    </div>
+                </div>
+
+                <!-- 計算結果ディスプレイ -->
+                <div class="result-display">
+                    <div class="result-label" id="result-title-label">仕上がり枚数（ロス控除後）</div>
+                    <div class="result-value-container">
+                        <span class="result-value" id="main-result-value">13,571</span>
+                        <span class="result-unit" id="main-result-unit">枚</span>
+                    </div>
+
+                    <!-- 内訳・詳細情報 -->
+                    <div class="result-details">
+                        <div class="detail-row">
+                            <span class="detail-label" id="detail-sub-label-1">原反総数（ロスなし換算）:</span>
+                            <span class="detail-value" id="detail-sub-val-1">14,285 枚</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label" id="detail-sub-label-2">うち、想定ロス枚数 (5%):</span>
+                            <span class="detail-value text-alert" id="detail-sub-val-2">714 枚</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 注意・アドバイス表示 -->
+                <div class="info-card warning-card" id="info-width-warning">
+                    <div class="info-card-icon">⚠️</div>
+                    <div class="info-card-text">
+                        <strong>幅サイズに関する注意点:</strong><br>
+                        選択されたサイズ（量目）において、<strong>ポリチューブ</strong>と<strong>サイドシール</strong>では仕上がり幅が20mm異なります。ご注文・製造仕様書の作成時には十分ご注意ください。
+                    </div>
+                </div>
+
+                <div class="info-card note-card">
+                    <div class="info-card-icon">ℹ️</div>
+                    <div class="info-card-text">
+                        ロットおよび出来高枚数は、原反長（基準：4,000m等）をもとにした算出目安値です。実際の製袋加工時のロス状況や製品素材によって前後する場合があります。
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 PAC-PITCH. All Rights Reserved. (Asahi Pack Production Support System)</p>
+    </footer>
+
+    <script src="calculator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

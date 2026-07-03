@@ -1,0 +1,12 @@
+{
+  "name": "pac-pitch",
+  "version": "1.0.0",
+  "description": "袋ピッチ・出来高計算機",
+  "main": "app.js",
+  "scripts": {
+    "test": "jest --coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
